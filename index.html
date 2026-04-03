@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dough3D — Browser 3D Modeling + Animation Suite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="panel left-panel">
+        <h1>Dough3D</h1>
+        <p class="subtitle">Pro browser 3D modeling + animation workspace</p>
+
+        <section>
+          <h2>Create</h2>
+          <div class="button-grid">
+            <button data-create="box">Box</button>
+            <button data-create="sphere">Sphere</button>
+            <button data-create="cylinder">Cylinder</button>
+            <button data-create="torus">Torus</button>
+            <button data-create="plane">Plane</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Scene</h2>
+          <label>
+            Shading
+            <select id="shadingMode">
+              <option value="standard">PBR Standard</option>
+              <option value="toon">Toon</option>
+              <option value="normal">Normal</option>
+            </select>
+          </label>
+          <label>
+            Environment
+            <input id="envStrength" type="range" min="0" max="3" step="0.1" value="1" />
+          </label>
+          <label>
+            Grid
+            <input id="gridToggle" type="checkbox" checked />
+          </label>
+        </section>
+
+        <section>
+          <h2>Transform</h2>
+          <div class="button-grid">
+            <button data-transform="translate">Move</button>
+            <button data-transform="rotate">Rotate</button>
+            <button data-transform="scale">Scale</button>
+          </div>
+          <label>
+            Snap
+            <input id="snapToggle" type="checkbox" />
+          </label>
+        </section>
+
+        <section>
+          <h2>Selected Object</h2>
+          <p id="selectionLabel">None selected</p>
+          <label>
+            Name
+            <input id="objName" type="text" placeholder="Object name" />
+          </label>
+          <label>
+            Color
+            <input id="objColor" type="color" value="#ff8a00" />
+          </label>
+          <label>
+            Roughness
+            <input id="objRoughness" type="range" min="0" max="1" step="0.01" value="0.35" />
+          </label>
+          <label>
+            Metalness
+            <input id="objMetalness" type="range" min="0" max="1" step="0.01" value="0.1" />
+          </label>
+          <div class="button-grid two">
+            <button id="focusSelection">Focus</button>
+            <button id="deleteSelection" class="danger">Delete</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Persistence</h2>
+          <div class="button-grid two">
+            <button id="saveScene">Save JSON</button>
+            <button id="loadScene">Load JSON</button>
+          </div>
+          <input id="sceneFile" type="file" accept="application/json" hidden />
+        </section>
+      </aside>
+
+      <main>
+        <canvas id="viewport"></canvas>
+      </main>
+
+      <aside class="panel right-panel">
+        <section>
+          <h2>Objects</h2>
+          <ul id="objectList"></ul>
+        </section>
+
+        <section>
+          <h2>Timeline</h2>
+          <label>
+            FPS
+            <input id="fps" type="number" min="12" max="120" value="30" />
+          </label>
+          <label>
+            Duration (s)
+            <input id="duration" type="number" min="1" max="60" value="6" />
+          </label>
+          <div class="button-grid two">
+            <button id="setKey">Set Keyframe</button>
+            <button id="clearKeys">Clear Keys</button>
+          </div>
+          <label>
+            Scrub
+            <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" />
+          </label>
+          <div class="button-grid three">
+            <button id="play">Play</button>
+            <button id="pause">Pause</button>
+            <button id="stop">Stop</button>
+          </div>
+          <p id="timelineInfo">No keyframes yet.</p>
+        </section>
+
+        <section>
+          <h2>Shortcuts</h2>
+          <ul class="shortcuts">
+            <li><kbd>W</kbd> Move</li>
+            <li><kbd>E</kbd> Rotate</li>
+            <li><kbd>R</kbd> Scale</li>
+            <li><kbd>F</kbd> Focus selected</li>
+            <li><kbd>Del</kbd> Delete selected</li>
+            <li><kbd>K</kbd> Add keyframe</li>
+            <li><kbd>Space</kbd> Play/Pause</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
